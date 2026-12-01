@@ -31,8 +31,65 @@ button:active{opacity:.85}
 #msg{font-size:13px;color:#555;margin-top:8px;min-height:18px}
 canvas{width:100%;height:auto;display:block;border-radius:8px;border:1px solid #d8dbe4;background:#fff}
 </style>
+<style>
+html.gated .wrap{display:none}
+#gate{display:none;position:fixed;inset:0;z-index:99999;background:#14214d;color:#fff;overflow:auto;padding:28px 22px;text-align:center;line-height:2.1;font-size:15.5px}
+html.gated #gate{display:block}
+#gate img{width:84px;height:auto;background:#fff;border-radius:18px;padding:8px;margin:10px auto 4px;display:block}
+#gate h1{font-size:20px;margin:8px 0 6px;color:#fff}
+#gate .st{background:#ffffff14;border-radius:14px;padding:12px 14px;margin:14px auto;max-width:420px;text-align:right}
+#gate .st b{color:#f1c27a}
+#gate button{font:inherit;font-weight:700;background:#c8963e;color:#fff;border:0;border-radius:12px;padding:12px 22px;margin-top:8px;display:none}
+#gate .warn{color:#ffb4b4;font-size:14px}
+</style>
 </head>
 <body>
+<div id="gate">
+ <img id="gatelogo" alt="">
+ <h1>برای استفاده، اول اپ را نصب کنید</h1>
+ <div>این فاکتورساز فقط به‌صورت اپ روی صفحه‌ی اصلی گوشی کار می‌کند.</div>
+ <div id="gwarn" class="warn" style="display:none;margin-top:10px"></div>
+ <div id="gios" class="st" style="display:none">
+  <b>آیفون (سافاری):</b><br>
+  ۱. دکمه‌ی اشتراک (مربع با فلش رو به بالا) را بزنید.<br>
+  ۲. گزینه‌ی <b>Add to Home Screen</b> را انتخاب کنید.<br>
+  ۳. روی <b>Add</b> بزنید.<br>
+  ۴. حالا از آیکن «فاکتورساز» روی صفحه‌ی اصلی وارد شوید.
+ </div>
+ <div id="gand" class="st" style="display:none">
+  <b>اندروید (کروم):</b><br>
+  ۱. منوی سه‌نقطه‌ی بالای کروم را بزنید.<br>
+  ۲. <b>افزودن به صفحه اصلی</b> (Add to Home screen) یا <b>نصب اپ</b> را انتخاب کنید.<br>
+  ۳. تأیید کنید.<br>
+  ۴. از آیکن «فاکتورساز» روی صفحه‌ی اصلی وارد شوید.
+ </div>
+ <button id="ginst">نصب اپ</button>
+</div>
+<script>
+(function(){
+ var ua=navigator.userAgent||"";
+ var standalone=(window.matchMedia&&matchMedia("(display-mode: standalone)").matches)||navigator.standalone===true;
+ var ios=/iPhone|iPad|iPod/i.test(ua)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+ var android=/Android/i.test(ua);
+ var mobile=ios||android;
+ var bypass=/[?&]dev=1/.test(location.search);
+ if(!mobile||standalone||bypass)return;
+ document.documentElement.classList.add("gated");
+ var inapp=ios?!/Safari\//.test(ua):(/; wv\)|Telegram|Instagram|FBAN|FBAV|Line\//i.test(ua));
+ document.addEventListener("DOMContentLoaded",function(){
+  var g=function(i){return document.getElementById(i);};
+  if(typeof LOGO!=="undefined")g("gatelogo").src=LOGO;
+  if(inapp){var w=g("gwarn");w.style.display="block";w.textContent="به نظر می‌رسد لینک را از داخل یک برنامه (مثل ایتا یا تلگرام) باز کرده‌اید. لینک را کپی کنید و در "+(ios?"سافاری (Safari)":"کروم (Chrome)")+" باز کنید.";}
+  g(ios?"gios":"gand").style.display="block";
+ });
+ window.addEventListener("beforeinstallprompt",function(e){
+  e.preventDefault();window.__ip=e;
+  document.addEventListener("DOMContentLoaded",function(){});
+  var b=document.getElementById("ginst");if(b){b.style.display="inline-block";b.onclick=function(){window.__ip.prompt();};}
+ });
+})();
+</script>
+
 <div class="wrap">
  <div class="card">
   <h1>ساخت فاکتور فروش سیمان</h1>
